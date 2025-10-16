@@ -1,0 +1,4374 @@
+{
+  "productInfo" : {
+    "company" : "HighByte",
+    "product" : "IntelligenceHub",
+    "version" : "4.2.1",
+    "build" : "2025.8.8.10",
+    "stage" : "Release"
+  },
+  "project" : {
+    "version" : 11,
+    "connections" : [ {
+      "name" : "API",
+      "uri" : "rest.client://API",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "authentication" : {
+          "type" : "Bearer Token",
+          "options" : {
+            "token" : "Bearer z2p.9B32cWgfipvsUr64zQXeaPC77wWVjN7weVWB1onKA0U="
+          }
+        },
+        "baseURL" : "http://localhost:8885"
+      }
+    }, {
+      "name" : "Canary_ReadAPI_Local",
+      "uri" : "rest.client://Canary_ReadAPI_Local",
+      "groupAs" : "/AvantorTest",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "authentication" : {
+          "type" : "None",
+          "options" : {
+            "username" : "ngriffin",
+            "password" : {
+              "type" : "Encrypted",
+              "value" : {
+                "keyId" : "RQ8cjbcF8XSA8V4EP6HvkA==",
+                "iv" : "Bsnhb0RT8pLo3W2eo66VeQ==",
+                "ciphertext" : "guqMkrkr0/VKVf9mzLDERg=="
+              }
+            }
+          }
+        },
+        "baseURL" : "http://localhost:55235/api/v2"
+      }
+    }, {
+      "name" : "InternalMQTT",
+      "uri" : "mqtt://127.0.0.1:1885",
+      "groupAs" : "/ZeroToPipeline",
+      "description" : "Demo for zero to pipeline",
+      "tags" : [ "Basic" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "cleanSession" : true,
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : ""
+      }
+    }, {
+      "name" : "InternalSQLite",
+      "uri" : "jdbc.sqlite://InternalSQLite",
+      "groupAs" : "/SQL",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "strategy" : {
+          "type" : "default"
+        },
+        "database" : "myBase"
+      }
+    }, {
+      "name" : "MQTTNative",
+      "uri" : "mqtt://localhost:1883",
+      "groupAs" : "/AvantorTest",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "cleanSession" : true,
+        "username" : "neil",
+        "password" : {
+          "type" : "Encrypted",
+          "value" : {
+            "keyId" : "RQ8cjbcF8XSA8V4EP6HvkA==",
+            "iv" : "obdifYCYwTB0E276lyTriQ==",
+            "ciphertext" : "np91Xlq08H7dSYiQK/Iirw=="
+          }
+        },
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : ""
+      }
+    }, {
+      "name" : "RabbitMQ",
+      "uri" : "mqtt://localhost:1888",
+      "groupAs" : "/AvantorTest",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "cleanSession" : true,
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : ""
+      }
+    }, {
+      "name" : "SparkMQTTEMQX_Check",
+      "uri" : "sparkplug://localhost:1883",
+      "groupAs" : "/AvantorTest",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "ignoreCertificate" : false,
+        "clientId" : "HighByte",
+        "username" : "neil",
+        "password" : {
+          "type" : "Encrypted",
+          "value" : {
+            "keyId" : "RQ8cjbcF8XSA8V4EP6HvkA==",
+            "iv" : "SUa590N4W+AdgMo+KRKdkg==",
+            "ciphertext" : "dZ1M+mdpyyVToq1bvsmFJA=="
+          }
+        }
+      }
+    }, {
+      "name" : "SparkMQTTLocal",
+      "uri" : "sparkplug://127.0.0.1:1883",
+      "groupAs" : "/AvantorTest",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "username" : "neil",
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "ignoreCertificate" : false,
+        "clientId" : "HighByte",
+        "password" : {
+          "type" : "Encrypted",
+          "value" : {
+            "keyId" : "RQ8cjbcF8XSA8V4EP6HvkA==",
+            "iv" : "z62lSsQVnse5xq9DtgqLeA==",
+            "ciphertext" : "9XJUf3qXNff2w8j1NfO6Sw=="
+          }
+        }
+      }
+    }, {
+      "name" : "TemplateCSV",
+      "uri" : "file.csv://TemplateCSV",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "directory" : "C:\\Users\\ngriffin\\Documents\\Projects\\Avantor\\HighByte\\Zero to Pipeline\\Connection\\"
+      }
+    }, {
+      "name" : "Tulip",
+      "uri" : "rest.client://Tulip",
+      "groupAs" : "/AvantorTest",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "authentication" : {
+          "type" : "Basic Auth",
+          "options" : {
+            "username" : "apikey.2_DjqncZvhY5h4GXroQ",
+            "password" : {
+              "type" : "Encrypted",
+              "value" : {
+                "keyId" : "RQ8cjbcF8XSA8V4EP6HvkA==",
+                "iv" : "KtXM4tWtMUCv1IMr3h3QtA==",
+                "ciphertext" : "ndHQsv56Km2zXBB+YqIEgF0/gyyPnGFMHFXvDT07SAoFxBJnD62/qWUshVSqIvCB"
+              }
+            }
+          }
+        },
+        "baseURL" : "https://partner-gis.tulip.co/api/v3",
+        "header" : [ {
+          "name" : "Authorization",
+          "value" : "Basic YXBpa2V5LjJfRGpxbmNadmhZNWg0R1hyb1E6THlLbXdxMlRoNEpNLUtkZHJrUTdwc0c0TzNvZk1reURkTkFvSDBscEVqeg=="
+        }, {
+          "name" : "Accept",
+          "value" : "application/json"
+        }, {
+          "name" : "Content-Type",
+          "value" : "application/json"
+        } ]
+      }
+    }, {
+      "name" : "localUNS",
+      "uri" : "mqtt://127.0.0.1:1885",
+      "groupAs" : "/AvantorTest",
+      "description" : "Local MQTT broker fore viewing the namespace.",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "cleanSession" : true,
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : ""
+      }
+    }, {
+      "name" : "myMqtt",
+      "uri" : "mqtt://127.0.0.1:1885",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 5000,
+        "maxInflight" : 1000,
+        "cleanSession" : true,
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : ""
+      }
+    }, {
+      "name" : "sqliteDB",
+      "uri" : "jdbc.sqlite://sqlite",
+      "groupAs" : "/ZeroToPipeline",
+      "description" : "Used a historian and CMMS system for the demo.",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "strategy" : {
+          "type" : "default"
+        },
+        "database" : "simdata.db"
+      }
+    } ],
+    "inputs" : [ {
+      "name" : "SameSystem",
+      "connection" : "API",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "POST",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/data/v1/connections/InternalMQTT/inputs/arbitaryTopic/value",
+        "body" : "{\n  \"parameters\": {\n    \"topic\": \"Pumps/Pump2\"\n  },\n  \"timeout\": 30\n}",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "BrowseNodes",
+      "connection" : "Canary_ReadAPI_Local",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "browseNodes",
+        "header" : [ {
+          "name" : "Accept",
+          "value" : "application/json"
+        } ],
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "GetTags",
+      "connection" : "Canary_ReadAPI_Local",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "getTagData?path=Avantor.Stada.Turda.Blistering.Line1&deep=true&maxSize=500",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "browseTags",
+      "connection" : "Canary_ReadAPI_Local",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "isFile" : false,
+        "header" : [ {
+          "name" : "Accept",
+          "value" : "application/json"
+        } ],
+        "endpointURL" : "browseTags?path=Avantor.Stada.Turda.Blistering.Line1&deep=true&maxSize=100"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "MQTTIn",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "Demo/myTopic",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Pump1",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "Pumps/Pump1",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "State5",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "StateVars",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Templatedinputs",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "Pumps/Pump{{this.naam}}",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "name" : "tPump{{this.naam}}",
+        "type" : "Static",
+        "params" : [ {
+          "name" : "naam",
+          "pattern" : "1-3"
+        } ]
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "arbitaryTopic",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "{{this.topic}}",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "topic",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "Pumps/Pump1",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "SQLiteIn",
+      "connection" : "InternalSQLite",
+      "type" : "jdbc.sqlite",
+      "qualifier" : {
+        "query" : "SELECT * FROM myTable"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Ignition",
+      "connection" : "MQTTNative",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "spBv1.0/Turda/DDATA/Blistering",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Demo",
+      "connection" : "RabbitMQ",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "Astellas/Kilorglin/Area Auxiliary/Water/#",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "CheckTurdaInput",
+      "connection" : "SparkMQTTEMQX_Check",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "groupId" : "Turda",
+        "edgeNodeId" : "#",
+        "deviceId" : "#",
+        "metricName" : "#"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "CheckTurdaInputSingle",
+      "connection" : "SparkMQTTEMQX_Check",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "groupId" : "Turda",
+        "edgeNodeId" : "Blistering",
+        "deviceId" : "Line1",
+        "metricName" : "#"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Blistering",
+      "connection" : "SparkMQTTLocal",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "groupId" : "Turda",
+        "edgeNodeId" : "Blistering",
+        "deviceId" : "#",
+        "metricName" : "#"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "BlisteringLine1",
+      "connection" : "SparkMQTTLocal",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "groupId" : "Turda",
+        "edgeNodeId" : "Blistering",
+        "deviceId" : "Line1",
+        "metricName" : "#"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "BlisteringLine1GoodCounter",
+      "connection" : "SparkMQTTLocal",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "groupId" : "Turda",
+        "edgeNodeId" : "Blistering",
+        "deviceId" : "Line1",
+        "metricName" : "Good_Counter"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "IgnitionTags",
+      "connection" : "SparkMQTTLocal",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "groupId" : "Turda",
+        "edgeNodeId" : "#",
+        "deviceId" : "#",
+        "includeMetadata" : false,
+        "metricName" : "#",
+        "includeProperties" : true
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "TemplateDef",
+      "connection" : "TemplateCSV",
+      "type" : "file.csv",
+      "qualifier" : {
+        "csvFileName" : "DynamicTemplate.txt",
+        "encoding" : "Auto",
+        "skipLines" : 0,
+        "maxRowsPerRead" : 100,
+        "delimiter" : ",",
+        "quote" : "\"",
+        "escape" : "\\"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "ListTulipTables",
+      "connection" : "Tulip",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "tables",
+        "isFile" : false,
+        "header" : [ ]
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "LookRecordTable",
+      "connection" : "Tulip",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "tables/awSrtejcZB7t3Xsno/records/PBG Salts Sensor 1",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "device_id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "BPP_PBG_Salts_Device1_Temperatore",
+            "internalType" : "String"
+          }, {
+            "attributeType" : "Internal",
+            "name" : "table_id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "QojdhcB2vijWkeCA9",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "UpdateRecordTable",
+      "connection" : "Tulip",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "PUT",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "tables/awSrtejcZB7t3Xsno/records/PBG Salts Sensor 1",
+        "body" : "{\n    \"id\": \"PBG Salts Sensor 1\",\n    \"oeonp_data_point\": null,\n    \"tzois_value\": 25,\n    \"yrked_name\": null\n}\n",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "mqttIN",
+      "connection" : "myMqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "LastPublish",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "mytopic"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "getHistory",
+      "connection" : "sqliteDB",
+      "type" : "jdbc.sqlite",
+      "qualifier" : {
+        "query" : "SELECT *,\ndatetime(_timestamp / 1000, 'unixepoch') AS _timestamp\nFROM {{this.table}}\nWHERE _timestamp >= (strftime('%s','now') - 300) * 1000\nORDER BY _timestamp ASC;"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "table",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "Crusher",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "workorders",
+      "connection" : "sqliteDB",
+      "type" : "jdbc.sqlite",
+      "qualifier" : {
+        "query" : "select * from workorder"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    } ],
+    "outputs" : [ {
+      "name" : "MQTTOut",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Demo/myTopic",
+        "retained" : false
+      }
+    }, {
+      "name" : "Pump1",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Pumps/Pump1",
+        "retained" : false
+      }
+    }, {
+      "name" : "Pump2",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Pumps/Pump2",
+        "retained" : false
+      }
+    }, {
+      "name" : "Pump3",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "Pumps/Pump3",
+        "retained" : false
+      }
+    }, {
+      "name" : "arbTopicOut",
+      "connection" : "InternalMQTT",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "DynamicOut/{{this.Name}}",
+        "retained" : false
+      }
+    }, {
+      "name" : "SQLiteOut",
+      "connection" : "InternalSQLite",
+      "type" : "jdbc.sqlite",
+      "qualifier" : {
+        "writeType" : "insert",
+        "createOption" : "create",
+        "tableCacheInterval" : {
+          "duration" : 1,
+          "units" : "Hours"
+        },
+        "breakupArrays" : false,
+        "table" : "myTable",
+        "whereColumn" : "",
+        "logAsJSON" : false
+      }
+    }, {
+      "name" : "CheckTurdaOutput",
+      "connection" : "SparkMQTTEMQX_Check",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "messageType" : "Data",
+        "timestamp" : "",
+        "publishType" : "Tag",
+        "breakupArrays" : false,
+        "groupId" : "TurdaHigh",
+        "deviceId" : "Line1",
+        "edgeNodeId" : "Blistering"
+      }
+    }, {
+      "name" : "Tulip",
+      "connection" : "SparkMQTTLocal",
+      "type" : "sparkplug",
+      "qualifier" : {
+        "deviceId" : "Line1",
+        "messageType" : "Data",
+        "timestamp" : "",
+        "publishType" : "Tag",
+        "breakupArrays" : false,
+        "groupId" : "Test",
+        "edgeNodeId" : "Blistering",
+        "metricName" : "#"
+      }
+    }, {
+      "name" : "test",
+      "connection" : "Tulip",
+      "type" : "rest.client",
+      "qualifier" : {
+        "method" : "GET",
+        "bodyType" : "defaultjson",
+        "breakupArrays" : false,
+        "endpointURL" : "https://partner-gis.tulip.co/api/v3/tables"
+      }
+    }, {
+      "name" : "mqttout",
+      "connection" : "myMqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 0,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "mytopic",
+        "retained" : false
+      }
+    } ],
+    "modeling" : {
+      "models" : [ {
+        "name" : "Crusher",
+        "description" : "Models a crusher in a fertilizer plant.",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "feedRate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "powerKW",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "rpm",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "vibration",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "temperature",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "status",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Boolean"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "crushRate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "alarm",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Boolean"
+        } ]
+      }, {
+        "name" : "DrumDryer",
+        "description" : "Models a drum dryer in a fertilizer plant.",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "inletMoisture",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "outletMoisture",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "dryingTimeSeconds",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "flowRate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "airFlow",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "rpm",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "pressure",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "power",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "temperature",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "status",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Boolean"
+        } ]
+      }, {
+        "name" : "Granulator",
+        "description" : "Models a granulator in a fertilizer plant.",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "moisture",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "binderRate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "sprayRate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "rpm",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "pressure",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "power",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "temperature",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "status",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Boolean"
+        } ]
+      }, {
+        "name" : "Mixer",
+        "description" : "Models a mixer in a fertilizer plant.",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "mixingTime",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "rpms",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "feedRate",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "power",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "moisture",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "vibration",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "temperature",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "status",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Boolean"
+        } ]
+      }, {
+        "name" : "Packer",
+        "description" : "Models a packer in a fertilizer plant.",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "bagsPerMinute",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "fillWeight",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "bagCount",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int64"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "packagingSupply",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int64"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "goodSeals",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int64"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "badSeals",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Int64"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "power",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "status",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Boolean"
+        } ]
+      }, {
+        "name" : "Pump",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "Name",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Flow",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Flow_Unit",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "defaultValue" : "gpm",
+          "internalType" : "String"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Power",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Real32"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Power_Unit",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "defaultValue" : "watts",
+          "internalType" : "String"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Demo",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Demo2",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        } ]
+      }, {
+        "name" : "simpleModel",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "att",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        } ]
+      } ],
+      "instances" : [ {
+        "name" : "Pump1",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "model" : "Pump",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "Name",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Pump1",
+              "params" : { },
+              "path" : ".Name",
+              "connectionName" : "InternalMQTT"
+            }
+          }
+        }, {
+          "name" : "Flow",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Pump1",
+              "params" : { },
+              "path" : ".Flowrate",
+              "connectionName" : "InternalMQTT"
+            }
+          }
+        }, {
+          "name" : "Flow_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Power",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Pump1",
+              "params" : { },
+              "path" : ".Power_draw",
+              "connectionName" : "InternalMQTT"
+            }
+          }
+        }, {
+          "name" : "Power_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo2",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "Pump2",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "model" : "Pump",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "Name",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "arbitaryTopic",
+              "params" : {
+                "topic" : "Pumps/Pump2"
+              },
+              "path" : ".Name",
+              "connectionName" : "InternalMQTT"
+            }
+          }
+        }, {
+          "name" : "Flow",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.InternalMQTT.arbitaryTopic({\"topic\":\"Pumps/Pump2\"})}}.Flowrate;"
+          }
+        }, {
+          "name" : "Flow_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Power",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.InternalMQTT.arbitaryTopic({\"topic\":\"Pumps/Pump2\"})}}.Power_draw;"
+          }
+        }, {
+          "name" : "Power_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo2",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "Simpleinstance",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "model" : "simpleModel",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "att",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return wordTo(16);"
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "Simplerinstance",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "model" : "simpleModel",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "att",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Condition",
+              "name" : "CondDeadband",
+              "params" : { },
+              "path" : "",
+              "source" : "Connection_InternalMQTT_State5"
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "TemplatedPumps",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "model" : "Pump",
+        "rootValueAs" : "Object",
+        "template" : {
+          "name" : "Pump_Number_{{this.naam}}",
+          "type" : "Dynamic",
+          "params" : [ {
+            "name" : "naam",
+            "pattern" : "1-3"
+          }, {
+            "name" : "ele",
+            "pattern" : "pump1,pump2,pump3"
+          } ],
+          "reference" : "{{Connection.TemplateCSV.TemplateDef}}"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "Name",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return \"Pump{{this.naam}}\";"
+          }
+        }, {
+          "name" : "Flow",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "let obje = {{Connection.InternalMQTT.arbitaryTopic({\"topic\": \"Pumps/Pump{{this.naam}}\"})}};\r\n\r\n//return Object.keys(obje);\r\nreturn obje[Object.keys(obje)[2]];\r\n"
+          }
+        }, {
+          "name" : "Flow_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Power",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{Connection.InternalMQTT.arbitaryTopic({\"topic\": \"Pumps/Pump{{this.naam}}\"})}}.Power_draw;"
+          }
+        }, {
+          "name" : "Power_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "let obje = {{Connection.InternalMQTT.arbitaryTopic({\"topic\": \"Pumps/Pump{{this.naam}}\"})}};\r\n\r\n//return Object.keys(obje);\r\nreturn obje[Object.keys(obje)[2]];"
+          }
+        }, {
+          "name" : "Demo2",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return {{this.naam}} ;"
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "crusher_sim",
+        "description" : "Simulates the crusher. Pass in \"good\" for normal operation and \"bad\" for errors. In the error state the feedrate increases, causing temperature and other metrics to jump.",
+        "tags" : [ ],
+        "model" : "Crusher",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "variables.mixer = CrusherSimulator.simulateNow(\"good\")",
+        "attributes" : [ {
+          "name" : "feedRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.feedRate"
+          }
+        }, {
+          "name" : "powerKW",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.power"
+          }
+        }, {
+          "name" : "rpm",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.rpm"
+          }
+        }, {
+          "name" : "vibration",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.vibration"
+          }
+        }, {
+          "name" : "temperature",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.temperature"
+          }
+        }, {
+          "name" : "status",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : ""
+          },
+          "defaultValue" : true
+        }, {
+          "name" : "crushRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.crushRate"
+          }
+        }, {
+          "name" : "alarm",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.mixer.alarm"
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "drumDryer_sim",
+        "description" : "Simulated the drum dryer. It's all just random data.",
+        "tags" : [ ],
+        "model" : "DrumDryer",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "inletMoisture",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(40, 80)"
+          }
+        }, {
+          "name" : "outletMoisture",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(0, 10)"
+          }
+        }, {
+          "name" : "dryingTimeSeconds",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(58, 62)"
+          }
+        }, {
+          "name" : "flowRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(10, 20)"
+          }
+        }, {
+          "name" : "airFlow",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(18, 15)"
+          }
+        }, {
+          "name" : "rpm",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(800, 925)"
+          }
+        }, {
+          "name" : "pressure",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(8, 12)"
+          }
+        }, {
+          "name" : "power",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(65, 80)"
+          }
+        }, {
+          "name" : "temperature",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(130, 210)"
+          }
+        }, {
+          "name" : "status",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : ""
+          },
+          "defaultValue" : true
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "granulator_sim",
+        "description" : "Simulated the granulator. It's all just random data.",
+        "tags" : [ ],
+        "model" : "Granulator",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "moisture",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(0, 10)"
+          }
+        }, {
+          "name" : "binderRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(5, 12)"
+          }
+        }, {
+          "name" : "sprayRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(8, 12)"
+          }
+        }, {
+          "name" : "rpm",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(600, 800)"
+          }
+        }, {
+          "name" : "pressure",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(8, 12)"
+          }
+        }, {
+          "name" : "power",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(80, 92)"
+          }
+        }, {
+          "name" : "temperature",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(110, 130)"
+          }
+        }, {
+          "name" : "status",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : ""
+          },
+          "defaultValue" : true
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "mixer_opc",
+        "description" : "Simulated the mixer. It's all just random data.",
+        "tags" : [ ],
+        "model" : "Mixer",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "mixingTime",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(120, 180)"
+          }
+        }, {
+          "name" : "rpms",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(15, 20)"
+          }
+        }, {
+          "name" : "feedRate",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(8, 12)"
+          }
+        }, {
+          "name" : "power",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(55, 70)"
+          }
+        }, {
+          "name" : "moisture",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(62, 95)"
+          }
+        }, {
+          "name" : "vibration",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(33, 56)"
+          }
+        }, {
+          "name" : "temperature",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return getRandomInRange(72, 85)"
+          }
+        }, {
+          "name" : "status",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          },
+          "defaultValue" : true
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "mypump",
+        "groupAs" : "/ZeroToPipeline",
+        "tags" : [ ],
+        "model" : "Pump",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "Name",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "mqttIN",
+              "params" : { },
+              "path" : "",
+              "connectionName" : "myMqtt"
+            }
+          }
+        }, {
+          "name" : "Flow",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Flow_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Power",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Power_Unit",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        }, {
+          "name" : "Demo2",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty",
+              "name" : "",
+              "params" : { },
+              "path" : ""
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "packer_sim",
+        "description" : "Simulates the packer. The packer can be high (too much material per pag), med, or low.",
+        "tags" : [ ],
+        "model" : "Packer",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "variables.packer = PackerSimulator.simulateNow(\"med\")",
+        "attributes" : [ {
+          "name" : "bagsPerMinute",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.bagsPerMinute"
+          }
+        }, {
+          "name" : "fillWeight",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.fillWeight"
+          }
+        }, {
+          "name" : "bagCount",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.bagCount"
+          }
+        }, {
+          "name" : "packagingSupply",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.packagingSupply"
+          }
+        }, {
+          "name" : "goodSeals",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.goodSeals"
+          }
+        }, {
+          "name" : "badSeals",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.badSeals"
+          }
+        }, {
+          "name" : "power",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return variables.packer.power"
+          }
+        }, {
+          "name" : "status",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : ""
+          },
+          "defaultValue" : true
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      } ]
+    },
+    "conditions" : [ {
+      "name" : "ConAlarm",
+      "uri" : "condition.alarm",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "settings" : {
+        "alarmType" : "Time",
+        "intervalBeforeAlarm" : {
+          "units" : "Seconds",
+          "duration" : 10
+        },
+        "inReferences" : [ "{{Connection.InternalMQTT.State5}}" ]
+      }
+    }, {
+      "name" : "ConDCustom",
+      "uri" : "condition.custom",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "settings" : {
+        "inReferences" : [ "{{Connection.InternalMQTT.State5}}" ],
+        "expression" : "{{this.currentValue}}*2"
+      }
+    }, {
+      "name" : "CondDeadband",
+      "uri" : "condition.deadband",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "settings" : {
+        "inReferences" : [ "{{Connection.InternalMQTT.State5}}" ],
+        "absoluteDeadband" : 0.5
+      }
+    }, {
+      "name" : "ConditionAgg",
+      "uri" : "condition.aggregate",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "settings" : {
+        "scanInterval" : {
+          "units" : "Seconds",
+          "duration" : 1
+        },
+        "storageInterval" : {
+          "units" : "Minutes",
+          "duration" : 1
+        },
+        "window" : {
+          "type" : "sliding",
+          "windowInterval" : {
+            "units" : "Seconds",
+            "duration" : 3
+          }
+        },
+        "enabled" : true,
+        "inReferences" : [ "{{Connection.InternalMQTT.State5}}" ]
+      }
+    } ],
+    "functions" : [ {
+      "name" : "functions",
+      "function" : "/*function number() {\r\n  return Math.random();\r\n}\r\n*/\r\nfunction word(len) {\r\n  let phrase = \"\";\r\n  let chars = \"qwe4rtyuiopasdfghjklzxcvbnm\";\r\n  for (let x = 0; x < len; x++) {\r\n    phrase += chars.charAt(Math.floor(Math.random() * 26));\r\n  }\r\n  return phrase;\r\n}\r\nconsole.log(word(8));\r\n\r\nfunction wordTo(len) {\r\n  let wordLength = Math.floor(Math.random() * len) + 1;\r\n  return word(wordLength);\r\n}\r\n\r\nconsole.log(wordTo(7));\r\n"
+    } ],
+    "tags" : [ {
+      "name" : "Basic",
+      "description" : "The most basic project we started"
+    } ],
+    "pipelines" : [ {
+      "name" : "CanaryToEMQX",
+      "groupAs" : "/Avantor",
+      "tags" : [ ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "WriteNew",
+        "display" : {
+          "position" : {
+            "x" : 563,
+            "y" : 1
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.SparkMQTTLocal}}",
+          "qualifier" : {
+            "messageType" : "Cmd",
+            "deviceId" : "#",
+            "timestamp" : "",
+            "publishType" : "Tag",
+            "groupId" : "Canary",
+            "metricName" : "#",
+            "breakupArrays" : false,
+            "edgeNodeId" : "DDATA"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 190,
+            "y" : -8
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "GetTags",
+            "params" : { },
+            "path" : "",
+            "connectionName" : "Canary_ReadAPI_Local"
+          }
+        },
+        "outputs" : [ "WriteNew" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 967,
+            "y" : 4
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -439,
+            "y" : 19
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : false,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      }, {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -395,
+            "y" : -82
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : false,
+          "interval" : {
+            "duration" : 1,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "CreatePumpData",
+      "description" : "Test Tutorial",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ "Basic" ],
+      "inputStages" : [ "Pump2", "Pump3", "Pump1" ],
+      "stages" : [ {
+        "name" : "Pump1",
+        "display" : {
+          "position" : {
+            "x" : 199,
+            "y" : -132
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue({\r\n    \"Name\":\"Pump1\",\r\n    \"Flowrate\":Math.random()*5+10,\r\n    \"Flow_unit\":\"gpm\",\r\n    \"Power_draw\":Math.random()*3+30,\r\n    \"power_unit\":\"watts\"\r\n});"
+        },
+        "outputs" : [ "Flowrate", "Power_Draw", "WriteNew_Pumps" ]
+      }, {
+        "name" : "Pump2",
+        "display" : {
+          "position" : {
+            "x" : 191,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue({\r\n    \"Name\":\"Pump2\",\r\n    \"Flowrate\":Math.random()*4+10,\r\n    \"Flow_unit\":\"gpm\",\r\n    \"Power_draw\":Math.random()*3+40,\r\n    \"Pwr_unit\":\"Watts\"\r\n});"
+        },
+        "outputs" : [ "Write", "WriteNew_Pumps" ]
+      }, {
+        "name" : "Pump3",
+        "display" : {
+          "position" : {
+            "x" : 190,
+            "y" : 141
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue({\r\n    \"Name\":\"Pump3\",\r\n    \"Flowratee\":Math.random()*4+10,\r\n    \"Flow_unit\":\"gpm\",\r\n    \"Power_draw\":Math.random()*2+30,\r\n    \"power_unit\":\"Watts\"\r\n});"
+        },
+        "outputs" : [ "Write", "WriteNew_Pumps" ]
+      }, {
+        "name" : "Write_Pump1",
+        "display" : {
+          "position" : {
+            "x" : 214,
+            "y" : -525
+          }
+        },
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.InternalMQTT.Pump1}}" ],
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Write_Pump2",
+        "display" : {
+          "position" : {
+            "x" : 207,
+            "y" : -417
+          }
+        },
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.InternalMQTT.Pump2}}" ],
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Write_Pump3",
+        "display" : {
+          "position" : {
+            "x" : 217,
+            "y" : -311
+          }
+        },
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.InternalMQTT.Pump3}}" ],
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Flowrate",
+        "display" : {
+          "position" : {
+            "x" : 1026,
+            "y" : -299
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value.Flowrate);"
+        },
+        "outputs" : [ "WriteNew_Flow" ]
+      }, {
+        "name" : "Power_Draw",
+        "display" : {
+          "position" : {
+            "x" : 1019,
+            "y" : -139
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value.Power_draw);"
+        },
+        "outputs" : [ "WriteNew_Power" ]
+      }, {
+        "name" : "WriteNew_Flow",
+        "display" : {
+          "position" : {
+            "x" : 1414,
+            "y" : -299
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/Pump1/Flowrate",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "WriteNew_Power",
+        "display" : {
+          "position" : {
+            "x" : 1412,
+            "y" : -139
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/Pump1/Power_draw",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "WriteNew_Pump3Alt",
+        "display" : {
+          "position" : {
+            "x" : 672,
+            "y" : 812
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/{{this.Name}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "WriteNew_Pumps",
+        "display" : {
+          "position" : {
+            "x" : 615,
+            "y" : 8
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/Pump{{this.Name.slice(-1)}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "WriteNew_Pumps_1",
+        "display" : {
+          "position" : {
+            "x" : 722,
+            "y" : 667
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/{{event.value.Name}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "WriteNew_Pumps_2",
+        "display" : {
+          "position" : {
+            "x" : 722,
+            "y" : 548
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/asset{{this.Name.slice(-1)}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Write",
+        "display" : {
+          "position" : {
+            "x" : 721,
+            "y" : 296
+          }
+        },
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.InternalMQTT.arbTopicOut}}" ],
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -350,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : true,
+          "interval" : {
+            "duration" : 3,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "DemoTooling",
+      "groupAs" : "/ZeroToPipeline/PipelineTools",
+      "tags" : [ ],
+      "inputStages" : [ "Read_Pump1" ],
+      "stages" : [ {
+        "name" : "Read_Pump1",
+        "display" : {
+          "position" : {
+            "x" : 214,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Pump1",
+            "params" : { },
+            "path" : "",
+            "connectionName" : "InternalMQTT"
+          }
+        },
+        "outputs" : [ "Transform" ]
+      }, {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 584,
+            "y" : -2
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "event.value.neilsThing = \"Hello Internet\"\r\nstage.setValue(event.value);"
+        },
+        "outputs" : [ "Subpipeline" ]
+      }, {
+        "name" : "WriteNew_Tooling",
+        "display" : {
+          "position" : {
+            "x" : 1363,
+            "y" : -5
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Demo/Tooling",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Subpipeline",
+        "display" : {
+          "position" : {
+            "x" : 971,
+            "y" : -3
+          }
+        },
+        "config" : {
+          "type" : ".SubPipelineConfig",
+          "failureOutputs" : [ ],
+          "reference" : "{{Pipeline.subPipe}}"
+        },
+        "outputs" : [ "WriteNew_Tooling" ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -383,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : true,
+          "interval" : {
+            "duration" : 3,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "EMQXToHighByteMQTT",
+      "groupAs" : "/Avantor",
+      "tags" : [ ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 213,
+            "y" : -2
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "CheckTurdaInputSingle",
+            "params" : { },
+            "path" : "",
+            "connectionName" : "SparkMQTTEMQX_Check"
+          }
+        },
+        "outputs" : [ "WriteNew" ]
+      }, {
+        "name" : "WriteNew",
+        "display" : {
+          "position" : {
+            "x" : 602,
+            "y" : 46
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.SparkMQTTLocal}}",
+          "qualifier" : {
+            "messageType" : "Data",
+            "groupId" : "Turda",
+            "deviceId" : "",
+            "timestamp" : "",
+            "publishType" : "Tag",
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -408,
+            "y" : 26
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : true,
+          "interval" : {
+            "duration" : 5,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "HelloWorld",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Transform" ],
+      "stages" : [ {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 200,
+            "y" : 1
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value);"
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 614,
+            "y" : 2
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -490,
+            "y" : -23
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : false,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Pump3Instance",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 247,
+            "y" : -5
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "arbitaryTopic",
+            "params" : {
+              "topic" : "Pumps/Pump3"
+            },
+            "path" : "",
+            "connectionName" : "InternalMQTT"
+          }
+        },
+        "outputs" : [ "ModelValidation_1", "Model" ]
+      }, {
+        "name" : "Model",
+        "display" : {
+          "position" : {
+            "x" : 636,
+            "y" : -12
+          }
+        },
+        "config" : {
+          "type" : ".ModelConfig",
+          "model" : "Pump",
+          "objectName" : "",
+          "initExpression" : "",
+          "attributes" : [ {
+            "name" : "Name",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.Name;"
+            }
+          }, {
+            "name" : "Flow",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.Flowratee;"
+            }
+          }, {
+            "name" : "Flow_Unit",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : ""
+            }
+          }, {
+            "name" : "Power",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.Power_draw;"
+            }
+          }, {
+            "name" : "Power_Unit",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : ""
+            }
+          }, {
+            "name" : "Demo",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : ""
+            }
+          }, {
+            "name" : "Demo2",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : ""
+            }
+          } ]
+        },
+        "outputs" : [ "ModelValidation" ]
+      }, {
+        "name" : "ModelValidation",
+        "display" : {
+          "position" : {
+            "x" : 1029,
+            "y" : -6
+          }
+        },
+        "config" : {
+          "type" : ".ModelValidationConfig",
+          "failureOutputs" : [ ],
+          "models" : [ "Pump" ],
+          "additionalProperties" : "fail"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "ModelValidation_1",
+        "display" : {
+          "position" : {
+            "x" : 775,
+            "y" : 158
+          }
+        },
+        "config" : {
+          "type" : ".ModelValidationConfig",
+          "failureOutputs" : [ ],
+          "models" : [ "Pump" ],
+          "additionalProperties" : "fail"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Random",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Transform_1" ],
+      "stages" : [ {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 237,
+            "y" : -72
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "//stage.setValue(Math.random());\r\nstage.setValue(number());"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Transform_1",
+        "display" : {
+          "position" : {
+            "x" : 236,
+            "y" : 80
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "//stage.setValue(word(5));\r\nstage.setValue(wordTo(5));"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "ReadInstance",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Read", "Read_1" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 265,
+            "y" : -2
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Instance",
+            "name" : "Pump1",
+            "params" : { },
+            "path" : ""
+          }
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Read_1",
+        "display" : {
+          "position" : {
+            "x" : 309,
+            "y" : 122
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Instance",
+            "name" : "Pump2",
+            "params" : { },
+            "path" : ""
+          }
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "ReadSomeThings",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "MergeRead_input", "MergeRead_instance", "Read_Something" ],
+      "stages" : [ {
+        "name" : "Read_Something",
+        "display" : {
+          "position" : {
+            "x" : 277,
+            "y" : -9
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Templatedinputs",
+            "params" : { },
+            "path" : "",
+            "connectionName" : "InternalMQTT"
+          }
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "MergeRead_input",
+        "display" : {
+          "position" : {
+            "x" : 281,
+            "y" : 101
+          }
+        },
+        "config" : {
+          "type" : ".MergeReadConfig",
+          "failureOutputs" : [ ],
+          "keyReferences" : [ {
+            "location" : "child",
+            "key" : "input",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Templatedinputs",
+              "params" : { },
+              "path" : "",
+              "connectionName" : "InternalMQTT"
+            }
+          } ],
+          "inputValueLocation" : "exclude",
+          "inputValueKey" : "eventIn"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "MergeRead_instance",
+        "display" : {
+          "position" : {
+            "x" : 268,
+            "y" : 199
+          }
+        },
+        "config" : {
+          "type" : ".MergeReadConfig",
+          "failureOutputs" : [ ],
+          "keyReferences" : [ {
+            "location" : "child",
+            "key" : "Instance",
+            "reference" : {
+              "type" : "Instance",
+              "name" : "TemplatedPumps",
+              "params" : { },
+              "path" : ""
+            }
+          } ],
+          "inputValueLocation" : "exclude",
+          "inputValueKey" : "eventIn"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "StandardizePumpData",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "MergeRead" ],
+      "stages" : [ {
+        "name" : "MergeRead",
+        "display" : {
+          "position" : {
+            "x" : 164,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".MergeReadConfig",
+          "failureOutputs" : [ ],
+          "keyReferences" : [ {
+            "location" : "child",
+            "key" : "Pumps",
+            "reference" : {
+              "type" : "Instance",
+              "name" : "TemplatedPumps",
+              "params" : { },
+              "path" : ""
+            }
+          } ],
+          "inputValueLocation" : "exclude",
+          "inputValueKey" : "eventIn"
+        },
+        "outputs" : [ "Transform" ]
+      }, {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 549,
+            "y" : -21
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value.Pumps);"
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 966,
+            "y" : -11
+          }
+        },
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "array"
+        },
+        "outputs" : [ "WriteNew" ]
+      }, {
+        "name" : "WriteNew",
+        "display" : {
+          "position" : {
+            "x" : 1412,
+            "y" : -6
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "Pumps/Modeled/{{event.value.Name}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -347,
+            "y" : 1
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : true,
+          "interval" : {
+            "duration" : 3,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "StateVariable",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Transform_Get" ],
+      "stages" : [ {
+        "name" : "Transform_Get",
+        "display" : {
+          "position" : {
+            "x" : 244,
+            "y" : 1
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "let myVar = state.pipeline.get(\"myState\") || 5;\r\nstage.setValue(myVar);"
+        },
+        "outputs" : [ "Transform_reduce" ]
+      }, {
+        "name" : "Transform_reduce",
+        "display" : {
+          "position" : {
+            "x" : 678,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value -= Math.random());"
+        },
+        "outputs" : [ "Switch" ]
+      }, {
+        "name" : "Transform_set",
+        "display" : {
+          "position" : {
+            "x" : 1826,
+            "y" : -11
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "state.pipeline.set(\"myState\", event.value);\r\nstage.setValue(event.value);\r\n"
+        },
+        "outputs" : [ "WriteNew_MQTT" ]
+      }, {
+        "name" : "WriteNew_MQTT",
+        "display" : {
+          "position" : {
+            "x" : 2219,
+            "y" : -9
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "StateVars",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Switch",
+        "display" : {
+          "position" : {
+            "x" : 1063,
+            "y" : 8
+          }
+        },
+        "config" : {
+          "type" : ".SwitchConfig",
+          "switchCases" : [ {
+            "expression" : "return event.value > 0;",
+            "outputs" : [ "Transform_set" ],
+            "description" : "greater than 0"
+          }, {
+            "expression" : "return true",
+            "outputs" : [ "Transform" ],
+            "description" : "less than 0"
+          } ],
+          "evaluationType" : "onFirst"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 1453,
+            "y" : 96
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(5);"
+        },
+        "outputs" : [ "Transform_set" ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -402,
+            "y" : 2
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : true,
+          "interval" : {
+            "duration" : 2,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Tulip",
+      "groupAs" : "/Avantor",
+      "tags" : [ ],
+      "inputStages" : [ "Transform" ],
+      "stages" : [ {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 313,
+            "y" : -5
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value);"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -764,
+            "y" : -42
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : false,
+          "interval" : {
+            "duration" : 1,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "ZeroCallPipe",
+      "description" : "API pipeline demo for Zero to Pipeline",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Write", "WriteNew" ],
+      "stages" : [ {
+        "name" : "WriteNew",
+        "display" : {
+          "position" : {
+            "x" : 172,
+            "y" : 4
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.InternalMQTT}}",
+          "qualifier" : {
+            "topic" : "APIpipe",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ "Transform" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 916,
+            "y" : 7
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Error",
+        "display" : {
+          "position" : {
+            "x" : 579,
+            "y" : 435
+          }
+        },
+        "config" : {
+          "type" : ".ErrorConfig",
+          "errorMessage" : "Error"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Switch",
+        "display" : {
+          "position" : {
+            "x" : 587,
+            "y" : 340
+          }
+        },
+        "config" : {
+          "type" : ".SwitchConfig",
+          "switchCases" : [ {
+            "expression" : "return Boolean(event.value)",
+            "outputs" : [ ],
+            "description" : "Value Is True"
+          }, {
+            "expression" : "return true",
+            "outputs" : [ ],
+            "description" : "Default"
+          } ],
+          "evaluationType" : "onFirst"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 554,
+            "y" : 5
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "event.value.word = word(7);\r\nstage.setValue(event.value);"
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Write",
+        "display" : {
+          "position" : {
+            "x" : 212,
+            "y" : -157
+          }
+        },
+        "config" : {
+          "type" : ".WriteConfig",
+          "failureOutputs" : [ ],
+          "references" : [ "{{Connection.SparkMQTTLocal.Tulip}}" ],
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ "Return_1" ]
+      }, {
+        "name" : "Return_1",
+        "display" : {
+          "position" : {
+            "x" : 691,
+            "y" : -162
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -533,
+            "y" : 1
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "addNumbers",
+      "description" : "add to neum",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Transform" ],
+      "stages" : [ {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 241,
+            "y" : 44
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "stage.setValue(event.value);"
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 627,
+            "y" : 46
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -446,
+            "y" : 4
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "x",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "internalType" : "Int32"
+              }, {
+                "attributeType" : "Internal",
+                "name" : "y",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "internalType" : "UInt32"
+              } ]
+            }
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "arbinput",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Transform" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 549,
+            "y" : 1
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "arbitaryTopic",
+            "params" : {
+              "topic" : "{{event.value.topic}}"
+            },
+            "path" : "",
+            "connectionName" : "InternalMQTT"
+          }
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Transform",
+        "display" : {
+          "position" : {
+            "x" : 171,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "event.value.topic = \"Pumps/Pump2\";\r\nstage.setValue(event.value);"
+        },
+        "outputs" : [ "Read" ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "browseMachines",
+      "description" : "Browse the factory for machines. Returns the path of each machine. Each path can be read using the readMachines tool.",
+      "groupAs" : "/mcpNamespaceTools",
+      "tags" : [ ],
+      "inputStages" : [ "browseNamespace" ],
+      "stages" : [ {
+        "name" : "browseNamespace",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".SmartQueryConfig",
+          "query" : {
+            "from" : [ "Portland.Line1.*" ],
+            "where" : "",
+            "select" : {
+              "what" : [ "path" ],
+              "as" : "List",
+              "delim" : "."
+            }
+          },
+          "breakup" : false
+        },
+        "outputs" : [ "toArray" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 1140,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "toArray",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "const paths = event.value.map(item => item._path);\r\nstage.setValue(paths);"
+        },
+        "outputs" : [ "Return" ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "createMaintenanceWorkOrder",
+      "description" : "Create a maintenance work order for a machine. Pass in the machine name and the reason for the maintenance.",
+      "groupAs" : "/mcpCrusherTools",
+      "tags" : [ ],
+      "inputStages" : [ "createWO" ],
+      "stages" : [ {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "createWO",
+        "display" : {
+          "position" : {
+            "x" : 246,
+            "y" : 6
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.sqliteDB}}",
+          "qualifier" : {
+            "table" : "workorder",
+            "writeType" : "insert",
+            "whereColumn" : "",
+            "logAsJSON" : false,
+            "createOption" : "create_and_update",
+            "tableCacheInterval" : {
+              "duration" : 1,
+              "units" : "Hours"
+            },
+            "breakupArrays" : false,
+            "filterList" : [ "_name" ]
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ "Return" ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : false,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "machine",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "internalType" : "String"
+              }, {
+                "attributeType" : "Internal",
+                "name" : "reason",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "internalType" : "String"
+              } ]
+            }
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "getCrusherHistory",
+      "description" : "Return the last 5 minutes of historical data for the crusher. Each row contains a timestamp in ISO-8601 format. You MUST display this to the user with the X axis showing the ISO-8601 timestamp.",
+      "groupAs" : "/mcpCrusherTools",
+      "tags" : [ ],
+      "inputStages" : [ "readHistory" ],
+      "stages" : [ {
+        "name" : "readHistory",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "getHistory",
+            "params" : {
+              "table" : "Crusher"
+            },
+            "path" : "",
+            "connectionName" : "sqliteDB"
+          }
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : false,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "machineType",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "internalType" : "String"
+              } ]
+            }
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "myPipe",
+      "groupAs" : "/ZeroToPipeline",
+      "tags" : [ ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 250,
+            "y" : 2
+          }
+        },
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "MQTTIn",
+            "params" : { },
+            "path" : "",
+            "connectionName" : "InternalMQTT"
+          }
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "namespaceToUNS",
+      "description" : "Writes the namespace out to MQTT once a second for obersvation.",
+      "groupAs" : "/dataPipelines",
+      "tags" : [ ],
+      "inputStages" : [ "readNamespace" ],
+      "stages" : [ {
+        "name" : "readNamespace",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".SmartQueryConfig",
+          "query" : {
+            "from" : [ "**" ],
+            "where" : "",
+            "select" : {
+              "what" : [ "value" ],
+              "as" : "List",
+              "delim" : "/"
+            }
+          },
+          "breakup" : true
+        },
+        "outputs" : [ "toUNS" ]
+      }, {
+        "name" : "toUNS",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.localUNS}}",
+          "qualifier" : {
+            "topic" : "{{event.metadata.query._path}}",
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "oneSecond",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : false,
+          "interval" : {
+            "duration" : 1,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "readCrusher",
+      "description" : "Read the current state of the crusher machine.",
+      "groupAs" : "/mcpCrusherTools",
+      "tags" : [ ],
+      "inputStages" : [ "SmartQuery" ],
+      "stages" : [ {
+        "name" : "SmartQuery",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".SmartQueryConfig",
+          "query" : {
+            "from" : [ "**" ],
+            "where" : "*[model=\"Crusher\"]",
+            "select" : {
+              "what" : [ "value" ],
+              "as" : "List",
+              "delim" : "."
+            }
+          },
+          "breakup" : false
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : false,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "readMachine",
+      "description" : "Read a machine using the exact path returned from browseMachine.",
+      "groupAs" : "/mcpNamespaceTools",
+      "tags" : [ ],
+      "inputStages" : [ "SmartQuery" ],
+      "stages" : [ {
+        "name" : "SmartQuery",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".SmartQueryConfig",
+          "query" : {
+            "from" : [ "{{event.value.path}}.**" ],
+            "where" : "",
+            "select" : {
+              "what" : [ "value", "path" ],
+              "as" : "List",
+              "delim" : "."
+            }
+          },
+          "breakup" : false
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "path",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "internalType" : "String"
+              } ]
+            }
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "subPipe",
+      "groupAs" : "/ZeroToPipeline/PipelineTools",
+      "tags" : [ ],
+      "inputStages" : [ "Transform_addMsg" ],
+      "stages" : [ {
+        "name" : "Transform_addMsg",
+        "display" : {
+          "position" : {
+            "x" : 181,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TransformConfig",
+          "transformExpression" : "event.value.internetsThing = \"Hello Neil\";\r\nstage.setValue(event.value);"
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 597,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -400,
+            "y" : -10
+          }
+        },
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "toSQLite",
+      "description" : "Writes the namespace to a local SQLite file every 5 seconds for historical data.",
+      "groupAs" : "/dataPipelines",
+      "tags" : [ ],
+      "inputStages" : [ "getNS" ],
+      "stages" : [ {
+        "name" : "getNS",
+        "display" : {
+          "position" : {
+            "x" : 240,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".SmartQueryConfig",
+          "query" : {
+            "from" : [ "**" ],
+            "where" : "",
+            "select" : {
+              "what" : [ "value", "path", "model" ],
+              "as" : "List",
+              "delim" : "."
+            }
+          },
+          "breakup" : true
+        },
+        "outputs" : [ "toSQLite" ]
+      }, {
+        "name" : "toSQLite",
+        "display" : {
+          "position" : {
+            "x" : 690,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.sqliteDB}}",
+          "qualifier" : {
+            "table" : "{{event.value._model}}",
+            "writeType" : "insert",
+            "whereColumn" : "",
+            "logAsJSON" : false,
+            "createOption" : "create_and_update",
+            "tableCacheInterval" : {
+              "duration" : 1,
+              "units" : "Hours"
+            },
+            "breakupArrays" : false,
+            "filterList" : [ "_model", "_name" ]
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "fiveSeconds",
+        "display" : {
+          "position" : {
+            "x" : -450,
+            "y" : 0
+          }
+        },
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : false,
+          "interval" : {
+            "duration" : 5,
+            "units" : "Seconds"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    } ],
+    "namespace" : [ {
+      "id" : "7d51210d-056d-46cf-886f-d1c96d220134",
+      "name" : "Portland",
+      "reference" : {
+        "type" : "Empty",
+        "name" : "",
+        "params" : { },
+        "path" : ""
+      }
+    }, {
+      "id" : "977b6cf4-e1de-4256-a945-eac7309fdb84",
+      "name" : "Line1",
+      "description" : "The first line. It contains all the machines to crush, prep, and pack bags of fertilizer.",
+      "parentNamespaceId" : "7d51210d-056d-46cf-886f-d1c96d220134",
+      "reference" : {
+        "type" : "Empty",
+        "name" : "",
+        "params" : { },
+        "path" : ""
+      }
+    }, {
+      "id" : "f0c633e3-65a8-4a74-a3a8-76d9ea11f881",
+      "name" : "crusher",
+      "description" : "Simulated crusher. Can be good/bad",
+      "parentNamespaceId" : "977b6cf4-e1de-4256-a945-eac7309fdb84",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "crusher_sim",
+        "params" : { },
+        "path" : ""
+      }
+    }, {
+      "id" : "28a36988-3dc8-4e33-93fd-8fd02cface49",
+      "name" : "drumDryer",
+      "description" : "Simulated dryer, random data",
+      "parentNamespaceId" : "977b6cf4-e1de-4256-a945-eac7309fdb84",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "drumDryer_sim",
+        "params" : { },
+        "path" : ""
+      }
+    }, {
+      "id" : "11b61988-6125-47ab-81c0-db22b025cf3e",
+      "name" : "granulator",
+      "description" : "Simulated granulator, random data",
+      "parentNamespaceId" : "977b6cf4-e1de-4256-a945-eac7309fdb84",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "granulator_sim",
+        "params" : { },
+        "path" : ""
+      }
+    }, {
+      "id" : "54d60e53-b8eb-4523-8c29-eecc5dc0ece3",
+      "name" : "mixer",
+      "description" : "Simulated mixer, random data",
+      "parentNamespaceId" : "977b6cf4-e1de-4256-a945-eac7309fdb84",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "mixer_opc",
+        "params" : { },
+        "path" : ""
+      }
+    }, {
+      "id" : "f862eef8-308b-49ed-8972-c4c3fa22bd5c",
+      "name" : "packer",
+      "description" : "Simulated packer. The fill level can be high, med, low.",
+      "parentNamespaceId" : "977b6cf4-e1de-4256-a945-eac7309fdb84",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "packer_sim",
+        "params" : { },
+        "path" : ""
+      }
+    } ]
+  },
+  "network" : {
+    "groups" : [ ],
+    "hubs" : [ ]
+  }
+}
